@@ -53,6 +53,8 @@ export function abrirAreaAdulta(aoFechar: () => void, ouvirMusica: () => void) {
     <fieldset><legend>Nível de ajuda</legend>
       ${([1, 2, 3] as Nivel[]).map((n) => `<label><input type="radio" name="nivel" value="${n}" ${s.ajuda === n ? 'checked' : ''}> ${NOME_NIVEL[n]}</label>`).join('')}
     </fieldset>
+    <button type="button" class="sec" data-testar>Testar a voz</button>
+    <p class="cred" data-som></p>
     ${s.musicaSalva ? '<button type="button" class="sec" data-ouvir>Ouvir a nossa música</button>' : ''}
     <button type="submit">Voltar para o jogo</button>
     <p class="cred">Vozes sintéticas originais geradas com Piper (MIT) a partir do modelo "edresson", TTS-Portuguese-Corpus, Edresson Casanova et al., CC BY 4.0. Sem coleta de dados.</p>
@@ -66,6 +68,14 @@ export function abrirAreaAdulta(aoFechar: () => void, ouvirMusica: () => void) {
     s.prefs.movimentoReduzido = fd.get('mov') === 'on';
     s.ajuda = Number(fd.get('nivel')) as Nivel;
     G.save.salvar();
+  });
+  const som = painel.querySelector('[data-som]') as HTMLElement;
+  const estado = () => { som.textContent = `Som: ${audio.ctx?.state ?? 'desligado'} · volume ${Math.round(s.prefs.volume * 100)}% · vozes prontas: ${narrador.carregadas}${narrador.falhas.size ? ` · falharam: ${narrador.falhas.size} (${[...narrador.falhas.values()][0]})` : ''}`; };
+  estado();
+  painel.querySelector('[data-testar]')?.addEventListener('click', () => {
+    audio.desbloquear(); audio.retomar();
+    if (s.prefs.volume === 0) { s.prefs.volume = 0.8; audio.setVolume(0.8); (form.querySelector('[name=volume]') as HTMLInputElement).value = '0.8'; G.save.salvar(); }
+    void narrador.dizer('intro-4').then(estado); setTimeout(estado, 1500);
   });
   painel.querySelector('[data-ouvir]')?.addEventListener('click', () => { fecharAreaAdulta(); ouvirMusica(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); fecharAreaAdulta(); aoFechar(); });

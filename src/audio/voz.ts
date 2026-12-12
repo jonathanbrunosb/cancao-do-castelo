@@ -20,6 +20,9 @@ export class Narrador {
   /** Força o caminho sem arquivos (teste "sem voz instalada"). */
   semArquivos = new URLSearchParams(location.search).has('semvoz');
   velocidade = 1;
+  /** Falas que não carregaram (diagnóstico na área do adulto). */
+  falhas = new Map<string, string>();
+  get carregadas(): number { return [...this.buffers.values()].filter(Boolean).length; }
 
   async precarregar(ids: string[]): Promise<void> {
     if (!audio.ctx || this.semArquivos) return;
@@ -34,9 +37,9 @@ export class Narrador {
       const b = await audio.ctx.decodeAudioData(await r.arrayBuffer());
       this.buffers.set(f.id, b);
       return b;
-    } catch {
-      this.buffers.set(f.id, null);
-      return null;
+    } catch (e) {
+      this.falhas.set(f.id, String(e));
+      return null; // tenta de novo na próxima vez
     }
   }
 
@@ -51,13 +54,14 @@ export class Narrador {
     this.avisar(f);
     audio.abaixarMusica(true);
     const buf = await this.carregar(f);
+    const tocando = buf ? await audio.esperarPronto() : false;
     if (meu !== this.token) return false;
     const ok = await new Promise<boolean>((resolve) => {
       this.fim = () => resolve(false);
       const terminar = () => { if (meu === this.token) resolve(true); };
       diagnostico.vozesAtivas++; diagnostico.maxVozesSimultaneas = Math.max(diagnostico.maxVozesSimultaneas, diagnostico.vozesAtivas);
       const liberar = () => { diagnostico.vozesAtivas = Math.max(0, diagnostico.vozesAtivas - 1); };
-      if (buf && audio.ctx && audio.volume > 0) {
+      if (buf && tocando && audio.ctx && audio.volume > 0) {
         const s = audio.ctx.createBufferSource();
         s.buffer = buf; s.playbackRate.value = this.velocidade; s.connect(audio.voz);
         s.onended = () => { liberar(); terminar(); };

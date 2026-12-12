@@ -38,7 +38,21 @@ export class MotorAudio {
       const d = this.ruido.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (this.ctx.state === 'suspended') void this.ctx.resume();
+    // iPhone/iPad: sem isto o som do jogo some com a chave de silencioso ligada.
+    try { const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (s) s.type = 'playback'; } catch { /* sem suporte */ }
+    if (this.ctx.state !== 'running') {
+      void this.ctx.resume().catch(() => undefined);
+      // Um buffer mudo tocado dentro do gesto destrava o áudio no Safari.
+      try { const b = this.ctx.createBufferSource(); b.buffer = this.ctx.createBuffer(1, 1, 22050); b.connect(this.ctx.destination); b.start(0); } catch { /* ignora */ }
+    }
+  }
+
+  /** Espera o contexto rodar (até `ms`); devolve se está tocando. */
+  async esperarPronto(ms = 400): Promise<boolean> {
+    if (!this.ctx) return false;
+    if (this.ctx.state === 'running') return true;
+    try { await Promise.race([this.ctx.resume(), new Promise((r) => setTimeout(r, ms))]); } catch { /* bloqueado */ }
+    return (this.ctx.state as AudioContextState) === 'running'; // o estado muda depois do await
   }
 
   get pronto(): boolean { return !!this.ctx && this.ctx.state === 'running'; }
