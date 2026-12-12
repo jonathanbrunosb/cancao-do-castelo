@@ -33,6 +33,8 @@ h1 span{display:block;font-size:.39em;color:#fff3bf;letter-spacing:.02em;margin-
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .alt{display:none}
 @media(max-aspect-ratio:1/1){.alt{display:grid}#hud button.obj{width:9%!important;min-width:38px}#hud #menu.obj{left:4.4%!important}#hud #voice.obj{left:95.6%!important}#hud button.round{top:max(-70%,calc(50% - 42dvh))!important}#shade{inset:calc(50% - 50dvh) 0}#caption{top:max(-43%,calc(50% - 30dvh))}.go{top:min(130%,calc(50% + 40dvh))!important}}
+#place6 .mark{right:72%;top:10%}
+@media(min-aspect-ratio:1/1){main:has(#place6) #caption{left:57%;max-width:35%}}
 </style>
 <svg style="position:absolute" width="0" height="0"><filter id="alpha"><feComponentTransfer><feFuncA type="linear" slope="3.5" intercept="-2.4"/></feComponentTransfer></filter></svg><main><div id="art"></div><div id="play"></div><div id="hud"></div><div id="fx"></div><div id="shade"></div></main>
 <script>
@@ -50,7 +52,7 @@ let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime,f=[293.66,329.
 o.type=['sine','triangle','sine','triangle'][kind];o.frequency.value=kind===2?f*1.6:f*(kind===3?.5:1);if(kind===2)o.frequency.exponentialRampToValueAtTime(f*.45,t+.13)
 g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.18,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(master);o.start();o.stop(t+len+.01)}
 function later(fn,ms){let id=setTimeout(()=>{timers=timers.filter(x=>x!==id);fn()},ms);timers.push(id);return id}
-function clear(){timers.forEach(clearTimeout);timers=[];clearInterval(music);clearTimeout(hint);window.speechSynthesis?.cancel();locked=false}
+function clear(){cancelAnimationFrame(walkFrame);play.onclick=null;timers.forEach(clearTimeout);timers=[];clearInterval(music);clearTimeout(hint);window.speechSynthesis?.cancel();locked=false}
 function say(txt,pitch=1.15){if($('caption'))$('caption').textContent=txt
 if(!state.audio||!window.speechSynthesis||paused)return
 let synth=window.speechSynthesis;synth.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.pitch=pitch;u.rate=.93;let v=synth.getVoices().find(x=>x.lang.replace('_','-')==='pt-BR');if(v)u.voice=v;synth.speak(u)}
@@ -62,9 +64,9 @@ function flash(b){b.animate([{filter:'brightness(1.7) drop-shadow(0 0 15px gold)
 function setup(s){clear();scene=s;paused=false;shade.style.display='none';play.replaceChildren();hud.replaceChildren();fx.replaceChildren();play.inert=false;hud.inert=false;repeat=()=>{}
 art.style.backgroundImage='url('+assets[s<0?0:s===0?1:2]+')';art.style.backgroundSize=s<1?'100% 100%':'200% 200%';art.style.backgroundPosition=s<1?'center':((s-1)%2*100)+'% '+(s>=3?100:0)+'%'
 if(s===0)return
-btn('menu','Pausa e opções',5,10,0,'Ⅱ',menu,'round',hud)
+btn('menu','Pausa e opções',5,10,0,'<svg width="42%" viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="1" width="6" height="18" rx="2"/><rect x="12" y="1" width="6" height="18" rx="2"/></svg>',menu,'round',hud)
 btn('voice','Repetir instrução',95,10,0,'♫',()=>repeat(),'round',hud)
-if(s<0){for(let i of [0,1])btn('alt'+i,i?'Ouvir':'Pausa',i?95.6:4.4,7,9,'',i?()=>repeat():menu,'obj alt',hud)}
+if(s===-2){for(let i of [0,1])btn('alt'+i,i?'Ouvir':'Pausa',i?95.6:4.4,7,9,'',i?()=>repeat():menu,'obj alt',hud)}
 if(s!==-2)hud.insertAdjacentHTML('beforeend','<div id="caption" role="status"></div>')}
 function title(){setup(-2);play.innerHTML='<div id="cover"><h1><span>Gigi, Joaquim e Theo</span>A Canção do<br><b>Castelo</b></h1></div>';btn('start','Jogar',50,75,0,state.progress||state.done?'▶︎ Continuar':'▶︎ Jogar',()=>{note(5);state.progress?stage(state.progress.s):state.done?map():intro()},'go')}
 function intro(){setup(1);art.style.backgroundImage='url('+assets[0]+')';art.style.backgroundSize='100% 100%';art.style.backgroundPosition='center';scene=-3
@@ -76,15 +78,13 @@ btn('back','Continuar',50,29,0,'▶︎ Continuar',()=>old===-2?title():old===-3?
 btn('home','Mapa',50,47,0,'⌂ Mapa',map,'pill',shade)
 btn('sound','Alternar som',50,65,0,state.audio?'Som ligado':'Som desligado',b=>{state.audio=!state.audio;wake();save();b.textContent=state.audio?'Som ligado':'Som desligado'},'pill',shade)
 let levels=['2–3 anos','4 anos','5–6 anos'];btn('level','Mudar nível de ajuda',50,84,0,'Ajuda • '+levels[state.level],b=>{state.level=(state.level+1)%3;state.progress=null;save();b.textContent='Ajuda • '+levels[state.level]},'pill',shade)}
-const names=['Jardim das Flores','Ponte do Toc-Toc','Lago dos Patinhos','Bosque do Eco','Festa no Castelo']
-function map(){setup(-1);let next=Math.min(4,state.done);repeat=()=>say(state.done===5?'Escolha onde brincar!':'Vamos '+(['ao ','à ','ao ','ao ','à '][next])+names[next]+'!');repeat()
-;[[38,76],[69,54],[39,44],[61,25],[84,19]].forEach(([x,y],i)=>{let b=btn('place'+i,names[i],x,y,15,i<state.done?'<span class="mark">✓</span>':'',()=>i<=next?stage(i):flash($('place'+next)),'obj '+(i===next?'ring glow':''));if(i>next)b.style.cursor='default'})}
+const names=['Jardim das Flores','Ponte do Toc-Toc','Lago dos Patinhos','Bosque do Eco','Festa no Castelo','Barco dos Pares','Balão das Nuvens']
 function finish(seq){if(locked)return;locked=true;clearTimeout(hint);let s=scene;if(s<4)state.motifs[s]=seq.slice();state.done=Math.max(state.done,s+1);state.progress=null;save();repeat=()=>say(['O jardim voltou a cantar!','A ponte está pronta!','A família está juntinha!','Crie sua música ou volte ao mapa!'][s]);repeat();[0,2,3,5].forEach((n,i)=>later(()=>note(n),i*135));btn('next','Voltar ao mapa',s===3?22:50,86,0,'Mapa  ➜',map,'go')}
 function drag(b,drop){let start;b.onpointerdown=e=>{start=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId)}
 b.onpointermove=e=>{if(!start)return;b.style.zIndex=5;b.style.transform='translate('+(e.clientX-start[0])+'px,'+(e.clientY-start[1])+'px)'}
 b.onpointercancel=()=>{start=null;b.style.transform='';b.style.zIndex=''}
 b.onpointerup=e=>{let moved=start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10;b.onpointercancel();if(moved){let f=b.onclick;b.onclick=null;setTimeout(()=>b.onclick=f,80);drop(e)}}}
-function stage(s){setup(s);let l=state.level,p=state.progress?.s===s?state.progress:{s,a:[],round:0},a=p.a;state.progress=p;save()
+function stage(s){if(s>4)return sideQuest(s);setup(s);let l=state.level,p=state.progress?.s===s?state.progress:{s,a:[],round:0},a=p.a;state.progress=p;save()
 let target,tries=0
 if(s>0&&s<4)btn('bibi','Bibi dá uma pista',38,27,10,pic(2),()=>repeat(),'obj float')
 function guide(b,txt){target=b;clearTimeout(hint);repeat=()=>{say(txt);if(b)b.classList.add('glow')};say(txt);hint=setTimeout(()=>{if(!locked)b?.classList.add('glow')},l?5500:50)}
@@ -128,5 +128,4 @@ repeat=()=>{say('Toque nos quatro instrumentos!');objects.forEach((b,i)=>{if(!p.
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(scene!==-2&&!paused)menu();ctx?.suspend()}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')paused?$('back').click():menu()})
-title()
-</script></html>
+</script><script src="vale.js"></script><script>title()</script></html>

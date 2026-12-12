@@ -2,9 +2,17 @@
  
 [▶ Jogar online](https://cancao-do-castelo-gjt.burlymeadow4.chatgpt.site) · Acesso privado do proprietário.
 
-Versão jogável 0.1 • português brasileiro
+Versão jogável 0.2 • português brasileiro
 
 Abra jogo/index.html em navegador moderno ou sirva a pasta jogo com python -m http.server 8080 -d jogo. Para gerar um HTML único com todos os gráficos incorporados, rode python build.py na raiz. O jogo não exige instalação de pacotes nem conexão. A disponibilidade de voz e de retomada local depende do navegador. Para crianças pequenas, prefira a tela na horizontal com um adulto acompanhando.
+
+## Passeios no vale
+
+Toque na trilha para a turma andar até o ponto mais próximo ou escolha diretamente um destino. O barco e o balão estão disponíveis desde a primeira visita ao mapa. O progresso da aventura principal fica separado das brincadeiras extras. A estrela vira uma marca verde ao terminar.
+
+- Barco dos Pares. Encontre os pares debaixo das folhas. O nível inicial de ajuda deixa as figuras abertas para crianças menores. A nota musical revela as figuras por alguns segundos nos demais níveis.
+- Balão das Nuvens. Escolha ora o maior, ora o menor balão e observe a subida. O número de rodadas varia de duas a quatro.
+- O módulo jogo/vale.js usa as ilustrações originais vale.png e turma.png, criadas para esta expansão. Execute node rotas.test.js para validar todos os trajetos.
 
 ## Como brincar
 
@@ -22,4 +30,4 @@ Para os testes use Python 3, Playwright para Python e indique o executável de C
 
 ## Limites da versão
 
-Cenários ilustrados com personagens fixos e objetos interativos animados. Ainda sem caminhada livre, animação corporal independente do trio, vozes gravadas, instalação PWA, desafios extras de distribuição de lírios ou validação com crianças. Em telas verticais o palco permanece panorâmico. Os testes simulam navegadores e não substituem testes em dispositivos físicos.
+Caminhada por trilhas no mapa com poses ilustradas em turma.png. Os cinco cenários principais ainda usam personagens fixos. Ainda sem vozes gravadas, instalação PWA, desafios extras de distribuição de lírios ou validação com crianças. Em telas verticais o palco permanece panorâmico. Os testes simulam navegadores e não substituem testes em dispositivos físicos.

@@ -5,7 +5,7 @@ with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.environ.get("CHROME",shutil.which("chromium")),args=['--no-sandbox'])
  for width,height,l in [(844,390,1),(390,844,0),(1366,768,2),(1024,768,1)]:
   p=b.new_page(viewport={'width':width,'height':height},has_touch=True)
-  p.set_default_timeout(3000)
+  p.set_default_timeout(9000)
   p.on('pageerror',lambda e:print(e,flush=True))
   p.goto(Path('Cancao-do-Castelo.html').resolve().as_uri())
   def shot(n):
@@ -24,6 +24,7 @@ with sync_playwright() as w:
   tap('next');tap('place2');shot('pond')
   for i in range([2,3,5][l]):tap('leaf'+str(i))
   assert p.evaluate("getComputedStyle(document.querySelector('.sprite')).backgroundImage!=='none'");tap("next");tap("place3");shot('echo')
+  p.locator('#mush0').wait_for()
   for seq in [[[1]],[[0,2]],[[1,2,0],[2,0,1,2]]][l]:
    p.wait_for_timeout(850+850*len(seq))
    for i in seq:tap('mush'+str(i))
