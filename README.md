@@ -1,4 +1,4 @@
-# Gigi, Joaquim e Tel — A Canção do Castelo
+# Gigi, Joaquim e Theo — A Canção do Castelo
 
 Aventura musical em português do Brasil para crianças de 2 a 6 anos. O sino do castelo perdeu a canção; a turma e a abelha Bibi atravessam o vale e montam uma música nova com as escolhas da criança.
 

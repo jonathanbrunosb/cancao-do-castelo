@@ -14,8 +14,13 @@ export interface Fala {
   gesto: Gesto;
 }
 
+const amostras: Record<string, string> = {
+  'intro-1': 'gigi', 'intro-2': 'joaquim', 'lago-fim': 'theo'
+};
+const emAudicao = typeof location !== 'undefined' && new URLSearchParams(location.search).has('audicao');
+
 const f = (id: string, quem: PersonagemId, texto: string, gesto: Gesto = 'nenhum'): Fala =>
-  ({ id, quem, texto, audio: `assets/voz/${id}.mp3`, gesto });
+  ({ id, quem, texto, audio: emAudicao && amostras[id] ? `assets/audicao/${amostras[id]}.mp3` : `assets/voz/${id}.mp3`, gesto });
 
 /** Roteiro completo. A ordem aqui é a do roteiro de gravação (docs/ROTEIRO.md). */
 export const FALAS: Fala[] = [

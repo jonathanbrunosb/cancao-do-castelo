@@ -51,7 +51,7 @@ Ambiente: Node 22.23, npm 10.9, Playwright 1.63, Chromium 1243 (headless), Linux
 1. **Voz**: é síntese de uma única voz masculina adulta (`edresson`), alterada em tom para cada personagem. Fica melhor que a do navegador, mas ainda não soa como criança. Caminhos: gravar vozes humanas com `docs/ROTEIRO.md` (recomendado) ou regenerar com vozes melhores (`faber`) quando houver acesso ao Hugging Face.
 2. **Arte**: fundos das fases (jardim, ponte, lago, bosque, salão) são procedurais porque as ilustrações da 0.2 trazem as crianças desenhadas. Com fundos limpos, entram no lugar.
 3. **Passeios extras da 0.2** (Barco dos Pares e Balão das Nuvens) ainda não foram portados; continuam jogáveis em `legado/`.
-4. **Nome**: a especificação usa Tel; a 0.2 usava Theo. O jogo segue a especificação.
+4. **Nome**: a especificação usa Theo; a 0.2 usava Theo. O jogo segue a especificação.
 5. **Mapa em retrato** ocupa 66% da altura; há faixas de céu e grama acima e abaixo.
 6. A suíte principal roda com velocidade 6× (`?rapido`) e sem arquivos de voz (`?semvoz`). Em velocidade normal com as vozes foi feita uma partida (nível 3, 1366×768); o robô toca assim que pode, então 139 s é o mínimo, não o tempo de uma criança.
 

@@ -77,7 +77,7 @@ export class Crianca extends Phaser.GameObjects.Container {
     }
   }
 
-  /** Cada criança festeja do seu jeito: Gigi gira, Joaquim quica, Tel dá pulinhos. */
+  /** Cada criança festeja do seu jeito: Gigi gira, Joaquim quica, Theo dá pulinhos. */
   festejar() {
     this.limparGesto(); this.pose('frente');
     if (this.id === 'gigi') this.tw({ targets: this.corpo, scaleX: -1, duration: 260, yoyo: true, repeat: 1, ease: 'Sine.inOut' });

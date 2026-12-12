@@ -74,7 +74,10 @@ export function abrirAreaAdulta(aoFechar: () => void, ouvirMusica: () => void) {
   estado();
   painel.querySelector('[data-testar]')?.addEventListener('click', () => {
     audio.desbloquear(); audio.retomar();
-    if (s.prefs.volume === 0) { s.prefs.volume = 0.8; audio.setVolume(0.8); (form.querySelector('[name=volume]') as HTMLInputElement).value = '0.8'; G.save.salvar(); }
+    if (s.prefs.volume === 0) {
+      som.textContent = 'O volume está em zero. Aumente o volume para ouvir o teste.';
+      return;
+    }
     void narrador.dizer('intro-4').then(estado); setTimeout(estado, 1500);
   });
   painel.querySelector('[data-ouvir]')?.addEventListener('click', () => { fecharAreaAdulta(); ouvirMusica(); });

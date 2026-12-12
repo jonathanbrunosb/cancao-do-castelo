@@ -37,7 +37,7 @@ export const ELENCO: Record<PersonagemId, Personagem> = {
     traco: 'Inventa ritmos batendo palmas. Voz brincalhona.'
   },
   tel: {
-    id: 'tel', nome: 'Tel', modelo: 'crianca-tel', cor: 0x6a8d73,
+    id: 'tel', nome: 'Theo', modelo: 'crianca-tel', cor: 0x6a8d73,
     voz: { semitons: 8, duracao: 1.2, expressividade: 0.6, reserva: { pitch: 1.6, rate: 0.85 } },
     traco: 'O menor. Imita os animais e percebe sons baixos. Falas curtinhas, com pausas.'
   },
