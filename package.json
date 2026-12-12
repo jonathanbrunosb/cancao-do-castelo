@@ -1,0 +1,26 @@
+{
+  "name": "cancao-do-castelo",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Gigi, Joaquim e Tel — A Canção do Castelo. Aventura musical para crianças de 2 a 6 anos.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.cjs",
+    "voices": "python3 tools/gerar_vozes.py",
+    "test:qa": "node tests/qa/vozes.cjs && node tests/qa/musica.cjs && node tests/qa/offline-sw.cjs && node tests/qa/navegador.cjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}

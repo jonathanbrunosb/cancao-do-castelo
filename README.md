@@ -1,33 +1,58 @@
-# Gigi, Joaquim e Theo — A Canção do Castelo
- 
-[▶ Jogar online](https://cancao-do-castelo-gjt.burlymeadow4.chatgpt.site) · Acesso privado do proprietário.
+# Gigi, Joaquim e Tel — A Canção do Castelo
 
-Versão jogável 0.2 • português brasileiro
+Aventura musical em português do Brasil para crianças de 2 a 6 anos. O sino do castelo perdeu a canção; a turma e a abelha Bibi atravessam o vale e montam uma música nova com as escolhas da criança.
 
-Abra jogo/index.html em navegador moderno ou sirva a pasta jogo com python -m http.server 8080 -d jogo. Para gerar um HTML único com todos os gráficos incorporados, rode python build.py na raiz. O jogo não exige instalação de pacotes nem conexão. A disponibilidade de voz e de retomada local depende do navegador. Para crianças pequenas, prefira a tela na horizontal com um adulto acompanhando.
+Versão 0.3 · Vite + TypeScript estrito + Phaser 3 + Web Audio · PWA (abre sem rede depois do primeiro acesso).
 
-## Passeios no vale
+A versão anterior (0.2, HTML único) está preservada em [`legado/`](legado/).
 
-Toque na trilha para a turma andar até o ponto mais próximo ou escolha diretamente um destino. O barco e o balão estão disponíveis desde a primeira visita ao mapa. O progresso da aventura principal fica separado das brincadeiras extras. A estrela vira uma marca verde ao terminar.
+## Rodar
 
-- Barco dos Pares. Encontre os pares debaixo das folhas. O nível inicial de ajuda deixa as figuras abertas para crianças menores. A nota musical revela as figuras por alguns segundos nos demais níveis.
-- Balão das Nuvens. Escolha ora o maior, ora o menor balão e observe a subida. O número de rodadas varia de duas a quatro.
-- O módulo jogo/vale.js usa as ilustrações originais vale.png e turma.png, criadas para esta expansão. Execute node rotas.test.js para validar todos os trajetos.
+```bash
+npm ci
+npm run dev          # http://localhost:5173
+npm run build        # tsc estrito + build em dist/
+npm run preview      # serve dist/ em http://localhost:4173
+npm test             # testes unitários (vitest)
+npm run test:e2e     # testes de navegador (Playwright + Chromium)
+npm run test:qa      # casos extras do validador Ultron (teclado, adulto, offline, vozes)
+```
 
-## Como brincar
+O teste de navegador usa o Playwright instalado na máquina (`NODE_PATH=$(npm root -g) npm run test:e2e` quando ele é global). Capturas e resultados vão para `artifacts/e2e/`.
 
-- A pausa no topo esquerdo dá acesso ao mapa, ao som e ao nível de ajuda. O nível inicial é 4 anos. Alterar a ajuda reinicia a fase em andamento e mantém as anteriores concluídas.
-- O botão direito repete a pista. Toque na flor indicada. Depois siga a luz no mapa. Na ponte escolha ou arraste a peça até a forma clara.
-- Encontre os patos sob as folhas. No bosque espere a demonstração e repita os toques. Depois improvise antes de ir ao mapa. As últimas quatro notas livres substituem o padrão aprendido.
-- No salão toque nos quatro instrumentos e depois no sino. A festa usa os motivos salvos. Há uma opção para encerrar antes do último compasso.
-- Para recomeçar uma fase, escolha o local já aberto no mapa. O navegador guarda uma fase em andamento por vez.
+## Fases
 
-## Desenvolvimento
+| Fase | O que a criança faz | Vira na festa |
+|---|---|---|
+| Jardim | Acorda as flores pela cor; Bibi pousa e o sino da torre acende | Sino (sequência de flores) |
+| Ponte | Encaixa peças pela forma; no nível 3 completa um padrão | Madeira (ordem dos encaixes) |
+| Lago | Encontra e conta os patinhos, sem contar duas vezes | Água (quantidade) |
+| Bosque do Eco | Repete os cogumelos grave, médio e agudo; depois improvisa | Cogumelos (últimas notas) |
+| Festa | Liga e desliga camadas, chama o sino grande | Música final salva |
 
-HTML, CSS, JavaScript, Web Audio e síntese de voz do navegador. Sem servidor de dados. As ilustrações mapa.png e jardim.png vieram das prévias deste projeto. cenas.png e itens.png foram geradas para esta versão. Os gráficos são usados como fundos e objetos separados por coordenadas CSS. Não há música comercial ou gravação de terceiros. A voz do sistema pode depender de rede. O jogo não solicita microfone, câmera ou dados de cadastro.
+Depois dos créditos o palco continua aberto para brincar.
 
-Para os testes use Python 3, Playwright para Python e indique o executável de Chromium na variável de ambiente CHROME. Execute python build.py, python teste.py e python extra.py. O primeiro teste simula toques em quatro resoluções. O segundo verifica situações isoladas e a conclusão automática da música offline.
+## Ajuda
 
-## Limites da versão
+Três níveis na área do adulto (segure o botão de pausa por 1,5 s): **1** um toque resolve e há poucos objetos; **2** escolha entre três; **3** padrões, sequências e velocidade. Em qualquer nível: 6 s sem ação, a Bibi olha para o alvo; 12 s, uma mão mostra o gesto sem resolver; 2 erros seguidos deixam o alvo mais fácil.
 
-Caminhada por trilhas no mapa com poses ilustradas em turma.png. Os cinco cenários principais ainda usam personagens fixos. Ainda sem vozes gravadas, instalação PWA, desafios extras de distribuição de lírios ou validação com crianças. Em telas verticais o palco permanece panorâmico. Os testes simulam navegadores e não substituem testes em dispositivos físicos.
+## Voz
+
+Cada fala é um MP3 local em `public/assets/voz/`, gerado com [Piper](https://github.com/rhasspy/piper) (MIT) e a voz aberta `pt_BR-edresson-low` (CC BY 4.0), com tom e ritmo próprios por personagem. A voz do aparelho só entra se faltar um arquivo; sem nenhuma voz, a legenda segue sozinha. Para gravar vozes humanas, siga [`docs/ROTEIRO.md`](docs/ROTEIRO.md). Para regenerar:
+
+```bash
+pip install piper-tts==1.9.1   # modelo: release v0.0.2 do repositório rhasspy/piper
+python3 tools/gerar_vozes.py --modelo caminho/pt_BR-edresson-low.onnx
+```
+
+## Privacidade
+
+Sem login, anúncios, rastreamento, compras, chat, microfone, câmera ou links externos na área infantil. Nenhuma requisição sai da própria origem. O progresso fica só no navegador (`localStorage`, chave `cancaoCastelo.v1`).
+
+## Documentos
+
+- [`docs/INVENTARIO.md`](docs/INVENTARIO.md): origem e licença de arte e áudio
+- [`docs/ROTEIRO.md`](docs/ROTEIRO.md): falas para gravação
+- [`docs/RELATORIO.md`](docs/RELATORIO.md): comandos, resultados, limitações e itens provisórios
+- [`docs/PESQUISA.md`](docs/PESQUISA.md): repositórios avaliados no GitHub
+- [`.claude/agents/ultron.md`](.claude/agents/ultron.md): agente validador

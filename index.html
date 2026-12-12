@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#f6b26b" />
+    <meta name="description" content="Aventura musical para crianças de 2 a 6 anos." />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>A Canção do Castelo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f3c98b; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+      #jogo { position: fixed; inset: 0; }
+      #jogo canvas { display: block; outline: none; }
+      #carregando { position: fixed; inset: 0; display: grid; place-items: center; font: 600 28px system-ui, sans-serif; color: #7a4b1c; }
+      #carregando .sino { width: 96px; height: 96px; border-radius: 50% 50% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff6c9, #f4c430 60%, #b8860b); animation: balanca 1.6s ease-in-out infinite; transform-origin: 50% 0; }
+      @keyframes balanca { 0%,100% { transform: rotate(-10deg) } 50% { transform: rotate(10deg) } }
+      @media (prefers-reduced-motion: reduce) { #carregando .sino { animation: none } }
+    </style>
+  </head>
+  <body>
+    <div id="carregando" aria-hidden="true"><div class="sino"></div></div>
+    <div id="jogo" role="application" aria-label="A Canção do Castelo"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
