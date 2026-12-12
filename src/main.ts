@@ -41,6 +41,10 @@ window.addEventListener('resize', () => {
 });
 
 // Pausa ao perder o foco, sem sobrepor áudio ao voltar.
+// Qualquer gesto destrava o áudio (iOS só aceita alguns eventos; dentro de iframe também vale).
+const destravar = () => { if (!audio.pronto && !document.hidden && !jogo.scene.isActive('Pausa')) { audio.desbloquear(); audio.setVolume(G.save.dados.prefs.volume); } };
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, destravar, { capture: true, passive: true });
+
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { narrador.cancelar(); audio.suspender(); }
   else if (!jogo.scene.isActive('Pausa') && !areaAdultaAberta()) audio.retomar();
@@ -48,7 +52,7 @@ document.addEventListener('visibilitychange', () => {
 
 audio.setVolume(G.save.dados.prefs.volume);
 // Ganchos de diagnóstico para os testes de navegador (sem rede, sem rastreamento).
-Object.assign(window as object, { __jogo: jogo, __diag: diagnostico, __assinatura: (m: Motivos) => assinatura(compor(m)) });
+Object.assign(window as object, { __jogo: jogo, __diag: diagnostico, __voz: narrador, __audio: audio, __assinatura: (m: Motivos) => assinatura(compor(m)) });
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => undefined); });
