@@ -1,0 +1,132 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gigi, Joaquim e Theo • A Canção do Castelo</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden;background:radial-gradient(ellipse,#247995,#122448);font-family:ui-rounded,'Trebuchet MS',sans-serif;color:white}
+main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;isolation:isolate;box-shadow:0 0 70px #001932;touch-action:none}
+#art,#play,#hud,#fx{position:absolute;inset:0}#art{background-size:100% 100%}#hud,#fx{pointer-events:none}#hud button{pointer-events:auto}
+button{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;position:absolute;translate:-50% -50%;display:grid;place-items:center;touch-action:none}
+button:focus-visible{outline:4px solid white;outline-offset:3px}
+.round,.pill,.go{border-radius:80px;background:linear-gradient(#fffef2,#ffe4ac);box-shadow:inset 0 0 0 3px #fff6dd,0 4px #bc7734,0 7px 12px #41150066;color:#195287;font-weight:900}
+.round{width:clamp(44px,6cqw,85px);aspect-ratio:1;font-size:clamp(23px,3.4cqw,50px)}
+.pill{font-size:clamp(15px,1.8cqw,30px);padding:.55em 1.1em;white-space:nowrap}
+.go{background:linear-gradient(#b8f449,#37af34);color:white;text-shadow:0 3px #328322;font-size:clamp(21px,2.8cqw,50px);padding:.4em 1.1em;box-shadow:inset 0 0 0 4px #fff8bb,0 6px #348431,0 12px 20px #4b240878;white-space:nowrap}
+button:active{scale:.93}
+#caption{position:absolute;top:3%;left:50%;translate:-50%;font-size:clamp(15px,1.85cqw,34px);background:#142d54e6;padding:.5em 1.1em;border:2px solid #fff9;border-radius:50px;max-width:70%;width:max-content;text-align:center;font-weight:bold}
+#cover{position:absolute;inset:0;background:linear-gradient(#05296099,transparent 77%);text-align:center;pointer-events:none}
+h1{margin:0;position:absolute;top:10%;width:100%;font-size:7cqw;line-height:.96;letter-spacing:-.05em;font-weight:1000;color:#fff6dd;text-shadow:0 .06em #65397a,0 .1em #382058,0 8px 18px #30133b;-webkit-text-stroke:.09em #492563;paint-order:stroke fill}
+h1 span{display:block;font-size:.39em;color:#fff3bf;letter-spacing:.02em;margin-bottom:.5em}h1 b{font-size:1.35em;color:#ffdc52}
+.sprite{width:100%;height:100%;background-size:300% 300%;background-image:var(--sheet);pointer-events:none;filter:url(#alpha) drop-shadow(0 5px 4px #27173355)}
+.obj{aspect-ratio:1;min-width:56px}
+.float .sprite{animation:bob 2.3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-7%) rotate(4deg)}}
+.glow{filter:drop-shadow(0 0 7px gold) drop-shadow(0 0 10px white);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{filter:drop-shadow(0 0 15px gold) brightness(1.25)}}
+.ring{border-radius:50%;border:4px solid #fffbd1;box-shadow:0 0 14px 5px #ffd32c,inset 0 0 20px gold;background:#ffe14915}
+.mark{position:absolute;right:-3%;top:-5%;border-radius:50%;background:#36a856;color:white;font-size:clamp(16px,2cqw,36px);padding:.1em .35em;border:3px solid white}
+.shape{width:81%;height:81%;background:radial-gradient(circle at 35% 25%,#fff8,transparent 32%),var(--c);box-shadow:inset 0 -9px #0003,inset 0 3px #fff9,0 5px 6px #37190766;border:3px solid #fff9;border-radius:15%;pointer-events:none}
+.s0{border-radius:50%}.s2{clip-path:polygon(50% 0,100% 98%,0 98%)}
+.shadow{background:#452133a6;border-radius:25%;border:3px dashed #fff9}
+#shade{position:absolute;inset:0;background:#142044bb;backdrop-filter:blur(6px);display:none;text-align:center;z-index:8}
+#shade h2{font-size:clamp(19px,3cqw,45px);margin:3% auto}
+#fx i{position:absolute;translate:-50% -50%;font-style:normal;font-weight:bold;text-shadow:0 2px 4px #883f09;color:#fff690;font-size:clamp(21px,3cqw,50px)}
+@media(max-aspect-ratio:1/1){main{width:100vw}#caption{top:-43%;max-width:94%;font-size:19px}#hud button.round{top:-70%!important;width:54px}#hud button:first-child{left:11%!important}#hud button:nth-child(2){left:89%!important}#shade{inset:-60% 0}#shade h2{margin-top:8%}.obj{min-width:60px}h1{top:-40%;font-size:10cqw}.go{top:130%!important}.pill{font-size:16px}#cover{background:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.alt{display:none}
+@media(max-aspect-ratio:1/1){.alt{display:grid}#hud button.obj{width:9%!important;min-width:38px}#hud #menu.obj{left:4.4%!important}#hud #voice.obj{left:95.6%!important}#hud button.round{top:max(-70%,calc(50% - 42dvh))!important}#shade{inset:calc(50% - 50dvh) 0}#caption{top:max(-43%,calc(50% - 30dvh))}.go{top:min(130%,calc(50% + 40dvh))!important}}
+</style>
+<svg style="position:absolute" width="0" height="0"><filter id="alpha"><feComponentTransfer><feFuncA type="linear" slope="3.5" intercept="-2.4"/></feComponentTransfer></filter></svg><main><div id="art"></div><div id="play"></div><div id="hud"></div><div id="fx"></div><div id="shade"></div></main>
+<script>
+const assets=['mapa.png','jardim.png','cenas.png','itens.png']
+document.styleSheets[0].insertRule('.sprite.sprite{background-image:url('+assets[3]+')}')
+const $=id=>document.getElementById(id),play=$('play'),hud=$('hud'),art=$('art'),fx=$('fx'),shade=$('shade')
+let state={level:1,done:0,motifs:[[],[],[],[]],audio:true,progress:null},key='castelo.v1'
+try{let d=JSON.parse(localStorage.getItem(key));if(d&&[0,1,2].includes(d.level)&&d.motifs?.length===4&&d.motifs.every(Array.isArray)&&d.done>=0&&d.done<=5)state=d}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+let ctx,master,scene=-2,timers=[],hint,paused=false,repeat=()=>{},music,locked=false,slow=false
+function wake(){if(!ctx&&window.AudioContext){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)}if(ctx){ctx.resume();master.gain.value=state.audio?.65:0}}
+document.addEventListener('pointerdown',wake);document.addEventListener('keydown',wake)
+function note(n=0,kind=0,len=.45){if(!ctx||!state.audio||paused)return
+let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime,f=[293.66,329.63,370,440,494,587.33,659,740,880][n%9]
+o.type=['sine','triangle','sine','triangle'][kind];o.frequency.value=kind===2?f*1.6:f*(kind===3?.5:1);if(kind===2)o.frequency.exponentialRampToValueAtTime(f*.45,t+.13)
+g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.18,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(master);o.start();o.stop(t+len+.01)}
+function later(fn,ms){let id=setTimeout(()=>{timers=timers.filter(x=>x!==id);fn()},ms);timers.push(id);return id}
+function clear(){timers.forEach(clearTimeout);timers=[];clearInterval(music);clearTimeout(hint);window.speechSynthesis?.cancel();locked=false}
+function say(txt,pitch=1.15){if($('caption'))$('caption').textContent=txt
+if(!state.audio||!window.speechSynthesis||paused)return
+let synth=window.speechSynthesis;synth.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.pitch=pitch;u.rate=.93;let v=synth.getVoices().find(x=>x.lang.replace('_','-')==='pt-BR');if(v)u.voice=v;synth.speak(u)}
+function btn(id,label,x,y,w,html,fn,cls='',parent=play){
+let b=document.createElement('button');b.id=id;b.setAttribute('aria-label',label);b.innerHTML=html;b.className=cls;b.style.cssText='left:'+x+'%;top:'+y+'%;'+(w?'width:'+w+'%':'');b.onclick=()=>fn(b);parent.append(b);return b}
+function pic(n){return '<div class="sprite" style="background-position:'+(n%3*50)+'% '+(Math.floor(n/3)*50)+'%"></div>'}
+function burst(b,t='♪'){let x=parseFloat(b.style.left),y=parseFloat(b.style.top);for(let j=0;j<7;j++){let e=document.createElement('i');e.textContent=j?t:'✦';e.style.cssText='left:'+x+'%;top:'+y+'%;color:'+['#fff799','#fff','#ffc352'][j%3];fx.append(e);e.animate([{transform:'scale(.2)'},{transform:'translate('+((j-3)*25)+'px,'+(-30-Math.random()*90)+'px) rotate(20deg)',opacity:0}],{duration:850}).onfinish=()=>e.remove()}}
+function flash(b){b.animate([{filter:'brightness(1.7) drop-shadow(0 0 15px gold)',transform:'translateY(-14%) scale(1.12)'},{filter:'brightness(1)',transform:'none'}],{duration:550});burst(b)}
+function setup(s){clear();scene=s;paused=false;shade.style.display='none';play.replaceChildren();hud.replaceChildren();fx.replaceChildren();play.inert=false;hud.inert=false;repeat=()=>{}
+art.style.backgroundImage='url('+assets[s<0?0:s===0?1:2]+')';art.style.backgroundSize=s<1?'100% 100%':'200% 200%';art.style.backgroundPosition=s<1?'center':((s-1)%2*100)+'% '+(s>=3?100:0)+'%'
+if(s===0)return
+btn('menu','Pausa e opções',5,10,0,'Ⅱ',menu,'round',hud)
+btn('voice','Repetir instrução',95,10,0,'♫',()=>repeat(),'round',hud)
+if(s<0){for(let i of [0,1])btn('alt'+i,i?'Ouvir':'Pausa',i?95.6:4.4,7,9,'',i?()=>repeat():menu,'obj alt',hud)}
+if(s!==-2)hud.insertAdjacentHTML('beforeend','<div id="caption" role="status"></div>')}
+function title(){setup(-2);play.innerHTML='<div id="cover"><h1><span>Gigi, Joaquim e Theo</span>A Canção do<br><b>Castelo</b></h1></div>';btn('start','Jogar',50,75,0,state.progress||state.done?'▶︎ Continuar':'▶︎ Jogar',()=>{note(5);state.progress?stage(state.progress.s):state.done?map():intro()},'go')}
+function intro(){setup(1);art.style.backgroundImage='url('+assets[0]+')';art.style.backgroundSize='100% 100%';art.style.backgroundPosition='center';scene=-3
+let lines=['O sino balançou… Cadê o som?','O vento levou a canção do castelo!','Vamos ajudar a Bibi a criar outra?'],i=0
+repeat=()=>say(lines[i]);repeat();function advance(){if(++i===3)return stage(0);repeat();later(advance,3200)}later(advance,3200)
+btn('skip','Ir ao jardim',50,80,0,'Vamos! ▶',()=>stage(0),'go')}
+function menu(){let old=scene;clear();paused=true;play.inert=hud.inert=true;shade.style.display='block';shade.innerHTML='<h2>Hora de uma pausa</h2>'
+btn('back','Continuar',50,29,0,'▶︎ Continuar',()=>old===-2?title():old===-3?intro():old===-1?map():stage(old),'pill',shade)
+btn('home','Mapa',50,47,0,'⌂ Mapa',map,'pill',shade)
+btn('sound','Alternar som',50,65,0,state.audio?'Som ligado':'Som desligado',b=>{state.audio=!state.audio;wake();save();b.textContent=state.audio?'Som ligado':'Som desligado'},'pill',shade)
+let levels=['2–3 anos','4 anos','5–6 anos'];btn('level','Mudar nível de ajuda',50,84,0,'Ajuda • '+levels[state.level],b=>{state.level=(state.level+1)%3;state.progress=null;save();b.textContent='Ajuda • '+levels[state.level]},'pill',shade)}
+const names=['Jardim das Flores','Ponte do Toc-Toc','Lago dos Patinhos','Bosque do Eco','Festa no Castelo']
+function map(){setup(-1);let next=Math.min(4,state.done);repeat=()=>say(state.done===5?'Escolha onde brincar!':'Vamos '+(['ao ','à ','ao ','ao ','à '][next])+names[next]+'!');repeat()
+;[[38,76],[69,54],[39,44],[61,25],[84,19]].forEach(([x,y],i)=>{let b=btn('place'+i,names[i],x,y,15,i<state.done?'<span class="mark">✓</span>':'',()=>i<=next?stage(i):flash($('place'+next)),'obj '+(i===next?'ring glow':''));if(i>next)b.style.cursor='default'})}
+function finish(seq){if(locked)return;locked=true;clearTimeout(hint);let s=scene;if(s<4)state.motifs[s]=seq.slice();state.done=Math.max(state.done,s+1);state.progress=null;save();repeat=()=>say(['O jardim voltou a cantar!','A ponte está pronta!','A família está juntinha!','Crie sua música ou volte ao mapa!'][s]);repeat();[0,2,3,5].forEach((n,i)=>later(()=>note(n),i*135));btn('next','Voltar ao mapa',s===3?22:50,86,0,'Mapa  ➜',map,'go')}
+function drag(b,drop){let start;b.onpointerdown=e=>{start=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId)}
+b.onpointermove=e=>{if(!start)return;b.style.zIndex=5;b.style.transform='translate('+(e.clientX-start[0])+'px,'+(e.clientY-start[1])+'px)'}
+b.onpointercancel=()=>{start=null;b.style.transform='';b.style.zIndex=''}
+b.onpointerup=e=>{let moved=start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10;b.onpointercancel();if(moved){let f=b.onclick;b.onclick=null;setTimeout(()=>b.onclick=f,80);drop(e)}}}
+function stage(s){setup(s);let l=state.level,p=state.progress?.s===s?state.progress:{s,a:[],round:0},a=p.a;state.progress=p;save()
+let target,tries=0
+if(s>0&&s<4)btn('bibi','Bibi dá uma pista',38,27,10,pic(2),()=>repeat(),'obj float')
+function guide(b,txt){target=b;clearTimeout(hint);repeat=()=>{say(txt);if(b)b.classList.add('glow')};say(txt);hint=setTimeout(()=>{if(!locked)b?.classList.add('glow')},l?5500:50)}
+function mistake(){if(++tries>=2)repeat();else if(target)flash(target)}
+if(s===0){
+btn('menu','Pausa',4.4,7,9,'',menu,'obj',hud);btn('voice','Ouvir',95.6,7,9,'',()=>repeat(),'obj',hud);hud.insertAdjacentHTML('beforeend','<div id="caption" role="status"></div>')
+let colors=['vermelha','amarela','azul'],order=[[1],[1,2],[1,0,2]][l],flowers=colors.map((c,i)=>btn('flower'+i,'Flor '+c,[49,66,90][i],54,16,'',b=>{if(locked)return;note([0,2,4][i]);flash(b);if(i!==order[a.length]){say('Essa é a '+c+'!');mistake();return}a.push(i);save();b.classList.remove('glow','ring');if(a.length===order.length)finish(a);else ask()},'obj'))
+function ask(){let i=order[a.length];guide(flowers[i],'Toque na flor '+colors[i]+'!');flowers[i].classList.add('ring')}
+if(a.length===order.length)return finish(a);ask()
+}else if(s===1){
+let seq=l===0?[0]:l===1?[0,1,2]:[0,2,0,2],shapes=['círculo','quadrado','triângulo'],shape=i=>'<div class="shape s'+i+'" style="--c:'+['#15aff7','#ff495c','#ffbf12'][i]+'"></div>'
+let slot=btn('slot','Encaixe',69,37,14,'',()=>repeat(),'obj shadow'),pieces=[1,2,0].map((i,j)=>{let b=btn('piece'+i,shapes[i],51+j*18,76,15,shape(i),()=>put(i,b),'obj');drag(b,e=>{let r=slot.getBoundingClientRect();if(Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<r.width)put(i,b)});return b})
+function put(i,b){if(locked)return;note(i+1,1);if(seq[a.length]!==i)return mistake();flash(slot);b.classList.remove('glow');a.push(i);save();ask()}
+function ask(){let i=seq[a.length];if(i===undefined){slot.innerHTML=shape(a.at(-1));return finish(a)}slot.innerHTML=shape(i);slot.firstChild.style.background='#fff6cd';guide($('piece'+i),'Encaixe o '+shapes[i]+'!')}
+ask()
+}else if(s===2){
+let count=[2,3,5][l],leaves=[]
+for(let i=0;i<count;i++){let [x,y]=[[55,43],[83,63],[63,75],[77,34],[92,41]][i];let b=btn('leaf'+i,'Folha '+(i+1),x,y,14,pic(a.includes(i)?0:1),()=>{if(locked)return;note(3,2);flash(b);if(a.includes(i))return;b.innerHTML=pic(0);a.push(i);save();say(['Um!','Dois!','Três!','Quatro!','Cinco!'][a.length-1],1.35);if(a.length===count){repeat=()=>{};later(()=>finish(a),850)}},'obj float');leaves.push(b)}
+repeat=()=>{say('Toque nas folhas para achar os patinhos!');leaves.forEach((b,i)=>{if(!a.includes(i))flash(b)})};if(a.length===count)finish(a);else repeat()
+}else if(s===3){
+let seq=[[1],[0,2],p.round?[2,0,1,2]:[1,2,0]][l],showing=false
+let mushrooms=[0,1,2].map(i=>btn('mush'+i,['Roxo','Vermelho','Azul'][i],50+i*19,68-i%2*10,18,pic(i+3),b=>{if(showing)return;flash(b);note(i*2,3);if(locked){p.free=(p.free||[]).concat(i).slice(-4);state.motifs[3]=p.free;save();return}b.classList.remove('glow');if(seq[a.length]!==i){mistake();return}a.push(i);save();if(a.length===seq.length){if(l===2&&!p.round){p.round=1;p.a=[];save();stage(3)}else finish(a)}else cue()},'obj'))
+function cue(){guide(mushrooms[seq[a.length]],'Agora é a sua vez!');repeat=demo}
+function demo(){if(showing||locked)return;showing=true;clearTimeout(hint);say('Escute o eco!');mushrooms.forEach(b=>b.classList.remove('glow'));seq.slice(a.length).forEach((n,i)=>later(()=>{note(n*2,3);flash(mushrooms[n])},700+i*850));later(()=>{showing=false;cue()},700+(seq.length-a.length)*850)}
+if(a.length>=seq.length)finish(a);else demo()
+}else concert(p)}
+function concert(p){
+let active=new Set(p.a),tick=0,playing=false,objects=[],beat=340
+function layer(i,t){let m=state.motifs[i];if(!m.length)return
+let j=t%16,k=Math.floor(j*m.length/16)
+if(j!==Math.ceil(k*16/m.length))return
+note(i===0?m[k]*2+3:i===1?m[k]+1:i===2?m[k]+1:m[k]*2,i,i===2?.18:.63)
+let b=objects[i];b.animate([{scale:'1.16',filter:'brightness(1.45)'},{scale:'1'}],{duration:300});if(playing)burst(b)}
+function pulse(){if(playing&&tick>=64){end();return}active.forEach(i=>layer(i,tick));if(playing&&tick%4===0)note(tick%8?3:0,3,.7);tick++}
+function run(){clearInterval(music);music=setInterval(pulse,beat)}
+function bell(){if($('bell'))return;btn('bell','Tocar a canção',69,34,15,pic(6),()=>{if(playing)return;playing=true;active=new Set([0,1,2,3]);tick=0;objects.forEach(b=>b.classList.add('glow'));$('bell').className='obj float';repeat=()=>say('Trim, toc, quá, vem cá brincar!');repeat();later(()=>say('Com a nossa turma, o castelo vai cantar!'),3300);run();btn('end','Concluir',22,86,0,'Finalizar ✓',end,'pill')},'obj glow');repeat=()=>say('Toque no sino para começar a festa!');repeat()}
+function end(){clear();state.done=5;state.progress=null;save();play.replaceChildren();repeat=()=>say('Conseguimos! O castelo voltou a cantar!');repeat();btn('again','Tocar de novo',69,47,0,'♫ Outra vez',()=>{state.progress={s:4,a:[0,1,2,3]};stage(4)},'pill');btn('next','Mapa',69,70,0,'⌂ Mapa',map,'pill')}
+;[8,7,0,4].forEach((n,i)=>{let b=btn('inst'+i,['Flores','Madeira','Água','Cogumelos'][i],47+i*14.5,70,14,pic(n),()=>{if(playing)return;note(i+2,i);flash(b);if(active.has(i)&&state.level)active.delete(i);else active.add(i);b.classList.toggle('glow',active.has(i));if(!p.a.includes(i))p.a.push(i);save();if(p.a.length===4)bell()},'obj '+(active.has(i)?'glow':''));objects.push(b)})
+if(state.level===2)btn('speed','Mudar velocidade',36,28,0,'×1',b=>{beat=beat===340?250:340;b.textContent=beat===340?'×1':'×1.4';run()},'round')
+repeat=()=>{say('Toque nos quatro instrumentos!');objects.forEach((b,i)=>{if(!p.a.includes(i))flash(b)})};if(p.a.length===4)bell();else repeat();run()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(scene!==-2&&!paused)menu();ctx?.suspend()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')paused?$('back').click():menu()})
+title()
+</script></html>
