@@ -9,7 +9,7 @@ import { CenaBase, type PontoAjuda } from './CenaBase';
 interface Filhote { id: string; img: Phaser.GameObjects.Image; folha: Phaser.GameObjects.Image | null; achado: boolean; comLirio: boolean; destino: { x: number; y: number } }
 interface Lirio { id: string; img: Phaser.GameObjects.Image; casa: { x: number; y: number }; usado: boolean }
 
-/** Fase 3 – Lago dos Patinhos (Tel • contagem um a um). */
+/** Fase 3 – Lago dos Patinhos (Theo • contagem um a um). */
 export class Lago extends CenaBase {
   constructor() { super('Lago'); }
   private filhotes: Filhote[] = [];

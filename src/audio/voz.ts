@@ -36,6 +36,7 @@ export class Narrador {
       if (!r.ok) throw new Error(String(r.status));
       const b = await audio.ctx.decodeAudioData(await r.arrayBuffer());
       this.buffers.set(f.id, b);
+      this.falhas.delete(f.id);
       return b;
     } catch (e) {
       this.falhas.set(f.id, String(e));

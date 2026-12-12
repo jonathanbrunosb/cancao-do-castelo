@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.3.0",
   "type": "module",
-  "description": "Gigi, Joaquim e Tel — A Canção do Castelo. Aventura musical para crianças de 2 a 6 anos.",
+  "description": "Gigi, Joaquim e Theo — A Canção do Castelo. Aventura musical para crianças de 2 a 6 anos.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -26,7 +26,7 @@ export class Final extends CenaBase {
     }, 120);
     this.hud();
     // Créditos discretos para os adultos; não bloqueiam o brincar.
-    const cred = this.add.text(W / 2, H * (retrato ? 0.2 : 0.12), 'Gigi, Joaquim e Tel\nA Canção do Castelo', { fontFamily: 'system-ui, sans-serif', fontSize: retrato ? '54px' : '46px', color: '#7a3a1a', align: 'center', fontStyle: 'bold' }).setOrigin(0.5).setAlpha(0).setDepth(7000);
+    const cred = this.add.text(W / 2, H * (retrato ? 0.2 : 0.12), 'Gigi, Joaquim e Theo\nA Canção do Castelo', { fontFamily: 'system-ui, sans-serif', fontSize: retrato ? '54px' : '46px', color: '#7a3a1a', align: 'center', fontStyle: 'bold' }).setOrigin(0.5).setAlpha(0).setDepth(7000);
     this.tweens.add({ targets: cred, alpha: 0.9, duration: 1500, hold: 5000, yoyo: true });
     this.falaPista = 'final-1';
     this.time.delayedCall(600, () => void this.dizer('final-1', this.palco));
